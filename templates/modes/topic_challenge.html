@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block title %}Topic Challenge - OratoBot{% endblock %}
+
+{% block content %}
+<div class="practice-container">
+    <div class="practice-header">
+        <h1>🎯 Topic Challenge</h1>
+        <p>Speak on a random topic within the time limit</p>
+    </div>
+
+    <div class="challenge-setup" id="setupSection">
+        <div class="topic-card">
+            <h2>Your Topic:</h2>
+            <div class="topic-display">{{ topic }}</div>
+            <button id="newTopicBtn" class="btn btn-outline">Get New Topic</button>
+        </div>
+
+        <div class="challenge-settings">
+            <div class="setting-group">
+                <label for="timeLimit">Time Limit:</label>
+                <select id="timeLimit" class="form-control">
+                    <option value="60">1 minute</option>
+                    <option value="120" selected>2 minutes</option>
+                    <option value="180">3 minutes</option>
+                    <option value="300">5 minutes</option>
+                </select>
+            </div>
+            <div class="setting-group">
+                <label>
+                    <input type="checkbox" id="cameraEnabled"> Enable Camera
+                </label>
+            </div>
+        </div>
+
+        <button id="startChallengeBtn" class="btn btn-primary btn-large">Start Challenge</button>
+    </div>
+
+    <div class="challenge-active" id="activeSection" style="display: none;">
+        <div class="challenge-info">
+            <div class="topic-reminder">
+                <strong>Topic:</strong> <span id="currentTopic">{{ topic }}</span>
+            </div>
+            <div class="time-remaining">
+                <div class="countdown" id="countdown">2:00</div>
+                <div class="progress-ring">
+                    <svg width="120" height="120">
+                        <circle cx="60" cy="60" r="54" stroke="#e0e0e0" stroke-width="8" fill="none"></circle>
+                        <circle id="progressCircle" cx="60" cy="60" r="54" stroke="#4CAF50" stroke-width="8" 
+                                fill="none" stroke-dasharray="339.292" stroke-dashoffset="0"></circle>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+        <div class="video-section">
+            <video id="userVideo" autoplay muted></video>
+        </div>
+
+        <div class="live-metrics">
+            <div class="metric-card">
+                <span class="metric-label">Words Spoken:</span>
+                <span class="metric-value" id="wordCount">0</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-label">Speaking Speed:</span>
+                <span class="metric-value" id="wpm">0 WPM</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-label">Filler Words:</span>
+                <span class="metric-value" id="fillerCount">0</span>
+            </div>
+        </div>
+
+        <div class="transcript-section">
+            <h3>Your Speech:</h3>
+            <div id="transcript" class="transcript-content"></div>
+        </div>
+
+        <button id="endChallengeBtn" class="btn btn-danger">End Challenge Early</button>
+    </div>
+
+    <div id="resultsModal" class="modal">
+        <div class="modal-content">
+            <h2>Challenge Results</h2>
+            <div id="resultsContent"></div>
+            <div class="modal-actions">
+                <button id="tryAgainBtn" class="btn btn-primary">Try Again</button>
+                <a href="{% url 'dashboard' %}" class="btn btn-outline">Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/practice.js"></script>
+<script src="/static/js/topic-challenge.js"></script>
+{% endblock %}

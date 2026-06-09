@@ -1,0 +1,99 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Group Discussion - OratoBot{% endblock %}
+
+{% block content %}
+<div class="create-gd-container">
+    <div class="create-gd-header">
+        <h1>Create New Group Discussion</h1>
+        <p>Set up a discussion topic and invite others to join</p>
+    </div>
+
+    <form method="POST" class="create-gd-form">
+        {% csrf_token %}
+        
+        <div class="form-section">
+            <h3>Discussion Details</h3>
+            
+            <div class="form-group">
+                <label for="topic">Discussion Topic *</label>
+                <textarea id="topic" name="topic" required rows="3" 
+                          placeholder="Enter a thought-provoking topic for discussion"></textarea>
+                <small>Choose a topic that encourages diverse opinions and healthy debate</small>
+            </div>
+
+            <div class="form-group">
+                <label for="category">Category</label>
+                <select id="category" name="category" class="form-control">
+                    <option value="General">General</option>
+                    <option value="Current Affairs">Current Affairs</option>
+                    <option value="Technology">Technology</option>
+                    <option value="Business">Business</option>
+                    <option value="Social Issues">Social Issues</option>
+                    <option value="Education">Education</option>
+                    <option value="Abstract">Abstract</option>
+                    <option value="Case Study">Case Study</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="max_participants">Max Participants</label>
+                    <select id="max_participants" name="max_participants" class="form-control">
+                        <option value="4">4 participants</option>
+                        <option value="5">5 participants</option>
+                        <option value="6" selected>6 participants</option>
+                        <option value="8">8 participants</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="duration_minutes">Duration</label>
+                    <select id="duration_minutes" name="duration_minutes" class="form-control">
+                        <option value="10">10 minutes</option>
+                        <option value="15" selected>15 minutes</option>
+                        <option value="20">20 minutes</option>
+                        <option value="30">30 minutes</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h3>Suggested Topics</h3>
+            <div class="topic-suggestions">
+                <button type="button" class="topic-suggestion" data-topic="Should social media platforms be more strictly regulated?">
+                    Social Media Regulation
+                </button>
+                <button type="button" class="topic-suggestion" data-topic="Is remote work better than office work for productivity?">
+                    Remote vs Office Work
+                </button>
+                <button type="button" class="topic-suggestion" data-topic="The role of AI in education: helpful or harmful?">
+                    AI in Education
+                </button>
+                <button type="button" class="topic-suggestion" data-topic="Should companies prioritize profit or social responsibility?">
+                    Profit vs Social Responsibility
+                </button>
+                <button type="button" class="topic-suggestion" data-topic="Is traditional education still relevant in the digital age?">
+                    Traditional Education Relevance
+                </button>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-large">Create Discussion</button>
+            <a href="{% url 'group_discussion_lobby' %}" class="btn btn-outline">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.querySelectorAll('.topic-suggestion').forEach(button => {
+    button.addEventListener('click', function() {
+        document.getElementById('topic').value = this.dataset.topic;
+    });
+});
+</script>
+{% endblock %}

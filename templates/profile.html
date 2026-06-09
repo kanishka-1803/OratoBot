@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile - OratoBot{% endblock %}
+
+{% block content %}
+<div class="profile-container">
+    <div class="profile-header">
+        <div class="profile-avatar">
+            <div class="avatar-circle">{{ user.username|first|upper }}</div>
+        </div>
+        <div class="profile-info">
+            <h1>{{ user.username }}</h1>
+            <p class="profile-email">{{ user.email }}</p>
+            <div class="profile-stats">
+                <div class="profile-stat">
+                    <span class="stat-label">Level:</span>
+                    <span class="stat-value">{{ profile.level }}</span>
+                </div>
+                <div class="profile-stat">
+                    <span class="stat-label">XP:</span>
+                    <span class="stat-value">{{ profile.experience_points }}</span>
+                </div>
+                <div class="profile-stat">
+                    <span class="stat-label">Streak:</span>
+                    <span class="stat-value">{{ profile.streak_days }} days 🔥</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="profile-grid">
+        <div class="profile-section">
+            <h2>📊 Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <h3>{{ total_sessions }}</h3>
+                    <p>Total Sessions</p>
+                </div>
+                <div class="stat-box">
+                    <h3>{{ avg_score }}</h3>
+                    <p>Average Score</p>
+                </div>
+                <div class="stat-box">
+                    <h3>{{ gd_participations }}</h3>
+                    <p>GD Participations</p>
+                </div>
+                <div class="stat-box">
+                    <h3>{{ achievements.count }}</h3>
+                    <p>Achievements</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="profile-section">
+            <h2>🏆 Achievements</h2>
+            {% if achievements %}
+            <div class="achievements-grid">
+                {% for achievement in achievements %}
+                <div class="achievement-card">
+                    <div class="achievement-badge-large">🏅</div>
+                    <h3>{{ achievement.get_badge_type_display }}</h3>
+                    <p class="achievement-date">Earned: {{ achievement.earned_date|date:"M d, Y" }}</p>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="empty-state">No achievements yet. Keep practicing to earn badges!</p>
+            {% endif %}
+        </div>
+
+        <div class="profile-section">
+            <h2>📈 Recent Sessions</h2>
+            {% if recent_sessions %}
+            <div class="sessions-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Mode</th>
+                            <th>Score</th>
+                            <th>Duration</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for session in recent_sessions %}
+                        <tr>
+                            <td>{{ session.get_mode_display }}</td>
+                            <td>
+                                <span class="score-badge score-{{ session.overall_score|floatformat:0 }}">
+                                    {{ session.overall_score|floatformat:0 }}
+                                </span>
+                            </td>
+                            <td>{{ session.duration_seconds }}s</td>
+                            <td>{{ session.created_at|date:"M d, Y" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="empty-state">No practice sessions yet.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="profile-actions">
+        <a href="{% url 'progress' %}" class="btn btn-primary">View Full Analytics</a>
+        <a href="{% url 'dashboard' %}" class="btn btn-outline">Back to Dashboard</a>
+    </div>
+</div>
+{% endblock %}

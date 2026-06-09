@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OratoBot - Master Public Speaking with AI</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="landing-page">
+    <nav class="landing-nav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h2>🎤 OratoBot</h2>
+            </div>
+            <div class="nav-links">
+                <a href="{% url 'login' %}" class="btn btn-outline">Login</a>
+                <a href="{% url 'signup' %}" class="btn btn-primary">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Master Public Speaking with AI</h1>
+            <p class="hero-subtitle">Your personal AI coach for presentations, interviews, and group discussions</p>
+            <div class="hero-buttons">
+                <a href="{% url 'signup' %}" class="btn btn-large btn-primary">Start Free Today</a>
+                <a href="#features" class="btn btn-large btn-outline">Learn More</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="hero-animation">
+                <div class="speech-bubble">🎤</div>
+                <div class="speech-bubble">📊</div>
+                <div class="speech-bubble">🏆</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <h2>Powerful Features to Boost Your Confidence</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🪞</div>
+                <h3>Mirror Mode</h3>
+                <p>Practice freely with real-time AI feedback on your speech and delivery</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎯</div>
+                <h3>Topic Challenges</h3>
+                <p>Random topics with time limits to improve spontaneous speaking</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💼</div>
+                <h3>Interview Prep</h3>
+                <p>Practice common HR questions and behavioral interviews</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">👥</div>
+                <h3>Group Discussions</h3>
+                <p>Join live GD sessions with real participants and AI moderation</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3>Progress Analytics</h3>
+                <p>Track your improvement with detailed metrics and visualizations</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h3>Gamification</h3>
+                <p>Earn XP, badges, and level up as you improve your skills</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <h2>Ready to Transform Your Speaking Skills?</h2>
+        <p>Join thousands of users improving their public speaking with AI</p>
+        <a href="{% url 'signup' %}" class="btn btn-large btn-primary">Get Started Free</a>
+    </section>
+
+    <footer class="landing-footer">
+        <p>&copy; 2026 OratoBot. All rights reserved.</p>
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

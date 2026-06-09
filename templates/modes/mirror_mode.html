@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+
+{% block title %}Mirror Mode - OratoBot{% endblock %}
+
+{% block content %}
+<div class="practice-container">
+    <div class="practice-header">
+        <h1>🪞 Mirror Mode</h1>
+        <p>Practice speaking freely with real-time AI feedback</p>
+    </div>
+
+    <div class="practice-content">
+        <div class="video-section">
+            <div class="video-container" id="videoContainer">
+                <video id="userVideo" autoplay muted></video>
+                <div class="video-overlay" id="videoOverlay">
+                    <div class="camera-icon">📹</div>
+                    <p>Click "Enable Camera" to start</p>
+                </div>
+            </div>
+            <div class="video-controls">
+                <button id="toggleCamera" class="btn btn-outline">Enable Camera</button>
+                <button id="toggleMic" class="btn btn-outline">Enable Microphone</button>
+            </div>
+        </div>
+
+        <div class="practice-panel">
+            <div class="timer-section">
+                <div class="timer" id="timer">00:00</div>
+                <div class="recording-indicator" id="recordingIndicator">
+                    <span class="pulse"></span>
+                    Recording
+                </div>
+            </div>
+
+            <div class="controls-section">
+                <button id="startBtn" class="btn btn-primary btn-large">Start Practice</button>
+                <button id="stopBtn" class="btn btn-danger btn-large" style="display: none;">Stop & Get Feedback</button>
+            </div>
+
+            <div class="live-feedback" id="liveFeedback">
+                <h3>Live Feedback</h3>
+                <div class="feedback-metrics">
+                    <div class="metric">
+                        <span class="metric-label">Speaking Speed:</span>
+                        <span class="metric-value" id="wpm">0 WPM</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Filler Words:</span>
+                        <span class="metric-value" id="fillerCount">0</span>
+                    </div>
+                    <div class="metric">
+                        <span class="metric-label">Confidence:</span>
+                        <span class="metric-value" id="confidenceLevel">-</span>
+                    </div>
+                </div>
+                <div class="transcript-box">
+                    <h4>Transcript</h4>
+                    <div id="transcript" class="transcript-content"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="resultsModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Practice Results</h2>
+            <div id="resultsContent"></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/practice.js"></script>
+<script src="/static/js/mirror-mode.js"></script>
+{% endblock %}

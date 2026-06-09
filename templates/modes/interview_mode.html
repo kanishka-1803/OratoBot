@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+
+{% block title %}Interview Mode - OratoBot{% endblock %}
+
+{% block content %}
+<div class="practice-container">
+    <div class="practice-header">
+        <h1>💼 Interview Mode</h1>
+        <p>Practice answering common HR and behavioral interview questions</p>
+    </div>
+
+    <div class="interview-setup" id="setupSection">
+        <h2>Select Interview Type:</h2>
+        <div class="interview-types">
+            <button class="interview-type-btn" data-type="behavioral">
+                <div class="type-icon">🎭</div>
+                <h3>Behavioral</h3>
+                <p>STAR method questions</p>
+            </button>
+            <button class="interview-type-btn" data-type="technical">
+                <div class="type-icon">💻</div>
+                <h3>Technical</h3>
+                <p>Role-specific questions</p>
+            </button>
+            <button class="interview-type-btn" data-type="general">
+                <div class="type-icon">💬</div>
+                <h3>General</h3>
+                <p>Common HR questions</p>
+            </button>
+        </div>
+        <button id="startInterviewBtn" class="btn btn-primary btn-large" style="display: none;">
+            Start Interview
+        </button>
+    </div>
+
+    <div class="interview-active" id="activeSection" style="display: none;">
+        <div class="interview-progress">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p class="progress-text">
+                Question <span id="currentQuestion">1</span> of <span id="totalQuestions">5</span>
+            </p>
+        </div>
+
+        <div class="question-card">
+            <h2 id="questionText">Tell me about yourself</h2>
+            <div class="question-tips">
+                <button class="tip-btn" id="tipBtn">💡 Show Tip</button>
+                <div id="tipContent" class="tip-content" style="display: none;"></div>
+            </div>
+        </div>
+
+        <div class="answer-section">
+            <div class="video-section">
+                <video id="userVideo" autoplay muted></video>
+                <button id="toggleCamera" class="video-toggle">📹</button>
+            </div>
+
+            <div class="recording-controls">
+                <div class="timer" id="timer">00:00</div>
+                <button id="recordAnswerBtn" class="btn btn-primary btn-large">
+                    🎤 Record Answer
+                </button>
+                <button id="stopRecordingBtn" class="btn btn-danger" style="display: none;">
+                    ⏹️ Stop Recording
+                </button>
+            </div>
+
+            <div class="transcript-box">
+                <h3>Your Answer:</h3>
+                <div id="transcript" class="transcript-content"></div>
+            </div>
+        </div>
+
+        <div class="interview-navigation">
+            <button id="prevQuestion" class="btn btn-outline" disabled>Previous</button>
+            <button id="nextQuestion" class="btn btn-primary">Next Question</button>
+            <button id="finishInterview" class="btn btn-success" style="display: none;">
+                Finish Interview
+            </button>
+        </div>
+    </div>
+
+    <div id="resultsModal" class="modal">
+        <div class="modal-content">
+            <h2>Interview Results</h2>
+            <div id="resultsContent"></div>
+            <div class="modal-actions">
+                <button id="retryBtn" class="btn btn-primary">Practice Again</button>
+                <a href="{% url 'dashboard' %}" class="btn btn-outline">Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // const interviewQuestions = {{ questions|safe }};
+    const interviewQuestions = { questions, escapejs };
+</script>
+<script src="/static/js/practice.js"></script>
+<script src="/static/js/interview-mode.js"></script>
+{% endblock %}

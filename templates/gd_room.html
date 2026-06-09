@@ -1,0 +1,163 @@
+{% extends 'base.html' %}
+
+{% block title %}GD Room - OratoBot{% endblock %}
+
+{% block content %}
+<div class="gd-room-container">
+    <div class="gd-room-header">
+        <div class="topic-display">
+            <h2>{{ gd.topic }}</h2>
+            <span class="badge">{{ gd.category }}</span>
+        </div>
+        <div class="room-timer">
+            <div class="timer" id="gdTimer">{{ gd.duration_minutes }}:00</div>
+            <span class="timer-label">Time Remaining</span>
+        </div>
+    </div>
+
+    <div class="gd-room-content">
+        <div class="participants-section">
+            <h3>Participants ({{ participants.count }}/{{ gd.max_participants }})</h3>
+            <div class="participants-grid">
+                {% for p in participants %}
+                <div class="participant-card {% if p.user == user %}current-user{% endif %}">
+                    <div class="participant-avatar">{{ p.user.username|first|upper }}</div>
+                    <div class="participant-info">
+                        <p class="participant-name">{{ p.user.username }}</p>
+                        <div class="participant-stats">
+                            <span class="speaking-indicator" data-user="{{ p.user.id }}"></span>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            {% if gd.status == 'waiting' %}
+            <div class="waiting-status">
+                <p>Waiting for more participants...</p>
+                {% if participants.count >= 3 %}
+                <button id="startGdBtn" class="btn btn-primary">Start Discussion</button>
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="discussion-area">
+            <div class="video-grid" id="videoGrid">
+                <div class="video-container main-video">
+                    <video id="localVideo" autoplay muted></video>
+                    <div class="video-label">You</div>
+                    <button id="toggleVideo" class="video-control">📹</button>
+                    <button id="toggleAudio" class="video-control">🎤</button>
+                </div>
+                <!-- Remote videos will be added dynamically -->
+            </div>
+
+            <div class="discussion-controls">
+                {% if gd.status == 'active' %}
+                <button id="speakBtn" class="btn btn-primary btn-large">
+                    🎤 Request to Speak
+                </button>
+                <button id="endTurnBtn" class="btn btn-outline" style="display: none;">
+                    End Turn
+                </button>
+                {% endif %}
+            </div>
+
+            <div class="chat-section">
+                <h3>Discussion Notes</h3>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="system-message">
+                        AI Moderator: Welcome! Remember to listen actively and respect others' opinions.
+                    </div>
+                </div>
+                <div class="chat-input">
+                    <input type="text" id="chatInput" placeholder="Type your notes or message...">
+                    <button id="sendChatBtn" class="btn btn-primary">Send</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="moderator-panel">
+            <h3>🤖 AI Moderator</h3>
+            <div class="moderator-feedback" id="moderatorFeedback">
+                <div class="feedback-item">
+                    <span class="feedback-icon">💡</span>
+                    <p>The discussion will begin shortly. Think about your opening point!</p>
+                </div>
+            </div>
+
+            <div class="turn-order">
+                <h4>Speaking Queue</h4>
+                <div id="speakingQueue" class="queue-list">
+                    <p class="empty-queue">No one in queue</p>
+                </div>
+            </div>
+
+            <div class="gd-guidelines">
+                <h4>Guidelines</h4>
+                <ul>
+                    <li>Speak clearly and concisely</li>
+                    <li>Build on others' points</li>
+                    <li>Don't interrupt</li>
+                    <li>Support arguments with examples</li>
+                    <li>Show leadership and teamwork</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div id="resultsModal" class="modal">
+        <div class="modal-content">
+            <h2>Group Discussion Complete!</h2>
+            <div id="resultsContent">
+                <div class="your-performance">
+                    <h3>Your Performance</h3>
+                    <div class="performance-scores">
+                        <div class="score-item">
+                            <span class="score-label">Participation:</span>
+                            <span class="score-value" id="participationScore">-</span>
+                        </div>
+                        <div class="score-item">
+                            <span class="score-label">Clarity:</span>
+                            <span class="score-value" id="clarityScore">-</span>
+                        </div>
+                        <div class="score-item">
+                            <span class="score-label">Leadership:</span>
+                            <span class="score-value" id="leadershipScore">-</span>
+                        </div>
+                        <div class="score-item">
+                            <span class="score-label">Listening:</span>
+                            <span class="score-value" id="listeningScore">-</span>
+                        </div>
+                    </div>
+                    <div class="overall-score">
+                        <h4>Overall Score</h4>
+                        <div class="score-circle" id="overallScore">0</div>
+                    </div>
+                </div>
+                <div class="feedback-section">
+                    <h3>Strengths</h3>
+                    <p id="strengths">Loading...</p>
+                    <h3>Areas for Improvement</h3>
+                    <p id="improvements">Loading...</p>
+                </div>
+            </div>
+            <div class="modal-actions">
+                <a href="{% url 'group_discussion_lobby' %}" class="btn btn-primary">Back to Lobby</a>
+                <a href="{% url 'dashboard' %}" class="btn btn-outline">Dashboard</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script> 
+const gdId = {{ gd.id }};
+const gdStatus = "{{ gd.status }}";
+const currentUserId = {{ user.id }};
+</script>
+
+<script src="/static/js/gd-room.js"></script>
+{% endblock %}

@@ -1,0 +1,127 @@
+{% extends 'base.html' %}
+
+{% block title %}Fear Simulation - OratoBot{% endblock %}
+
+{% block content %}
+<div class="practice-container fear-mode">
+    <div class="practice-header">
+        <h1>⚡ Fear Simulation Mode</h1>
+        <p>Overcome stage fright with simulated pressure scenarios</p>
+    </div>
+
+    <div class="fear-setup" id="setupSection">
+        <h2>Choose Your Challenge Level:</h2>
+        <div class="difficulty-levels">
+            <div class="difficulty-card" data-level="easy">
+                <div class="difficulty-icon">😌</div>
+                <h3>Comfortable</h3>
+                <p>Gentle time pressure, encouraging feedback</p>
+            </div>
+            <div class="difficulty-card" data-level="medium">
+                <div class="difficulty-icon">😰</div>
+                <h3>Challenging</h3>
+                <p>Moderate pressure, audience sounds</p>
+            </div>
+            <div class="difficulty-card" data-level="hard">
+                <div class="difficulty-icon">😱</div>
+                <h3>Intense</h3>
+                <p>High pressure, distractions, time stress</p>
+            </div>
+        </div>
+
+        <div class="scenario-selection">
+            <h3>Select Scenario:</h3>
+            <select id="scenarioSelect" class="form-control">
+                <option value="presentation">Company Presentation</option>
+                <option value="pitch">Startup Pitch</option>
+                <option value="conference">Conference Talk</option>
+                <option value="debate">Panel Debate</option>
+            </select>
+        </div>
+
+        <button id="startSimulationBtn" class="btn btn-primary btn-large" disabled>
+            Start Simulation
+        </button>
+    </div>
+
+    <div class="simulation-active" id="activeSection" style="display: none;">
+        <div class="simulation-header">
+            <div class="scenario-info">
+                <span id="scenarioName"></span>
+                <span class="difficulty-badge" id="difficultyBadge"></span>
+            </div>
+            <div class="time-pressure">
+                <div class="countdown" id="countdown">5:00</div>
+                <div class="pressure-meter">
+                    <div class="pressure-fill" id="pressureFill"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="simulation-stage">
+            <div class="virtual-audience" id="virtualAudience">
+                <div class="audience-row">
+                    <div class="audience-member">👤</div>
+                    <div class="audience-member">👤</div>
+                    <div class="audience-member">👤</div>
+                    <div class="audience-member">👤</div>
+                    <div class="audience-member">👤</div>
+                </div>
+                <div class="audience-reactions" id="audienceReactions"></div>
+            </div>
+
+            <div class="speaker-view">
+                <video id="userVideo" autoplay muted></video>
+                <div class="stage-spotlight"></div>
+            </div>
+        </div>
+
+        <div class="simulation-feedback">
+            <div class="stress-indicators">
+                <div class="indicator">
+                    <span class="indicator-label">Pacing:</span>
+                    <span class="indicator-value" id="pacing">Normal</span>
+                </div>
+                <div class="indicator">
+                    <span class="indicator-label">Confidence:</span>
+                    <span class="indicator-value" id="confidence">Good</span>
+                </div>
+                <div class="indicator">
+                    <span class="indicator-label">Clarity:</span>
+                    <span class="indicator-value" id="clarity">Clear</span>
+                </div>
+            </div>
+
+            <div class="live-challenges" id="liveChallenges">
+                <!-- Dynamic challenges appear here -->
+            </div>
+
+            <div class="transcript-section">
+                <div id="transcript" class="transcript-content"></div>
+            </div>
+        </div>
+
+        <button id="endSimulationBtn" class="btn btn-danger">End Simulation</button>
+    </div>
+
+    <div id="resultsModal" class="modal">
+        <div class="modal-content">
+            <h2>Simulation Complete!</h2>
+            <div class="results-hero">
+                <div class="success-icon">🎉</div>
+                <p>You survived the pressure! Here's how you did:</p>
+            </div>
+            <div id="resultsContent"></div>
+            <div class="modal-actions">
+                <button id="tryAgainBtn" class="btn btn-primary">Try Harder Level</button>
+                <a href="{% url 'dashboard' %}" class="btn btn-outline">Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/practice.js"></script>
+<script src="/static/js/fear-simulation.js"></script>
+{% endblock %}

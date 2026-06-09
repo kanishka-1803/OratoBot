@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+
+{% block title %}Daily Challenge - OratoBot{% endblock %}
+
+{% block content %}
+<div class="challenge-container">
+    <div class="challenge-header">
+        <h1>🎯 Daily Challenge</h1>
+        <p>Complete today's speaking challenge to maintain your streak!</p>
+    </div>
+
+    {% if challenge %}
+    <div class="challenge-card">
+        <div class="challenge-date">
+            <span class="date-label">Today's Challenge</span>
+            <span class="date-value">{{ challenge.date|date:"F d, Y" }}</span>
+        </div>
+
+        <div class="challenge-content">
+            <h2>{{ challenge.topic }}</h2>
+            <div class="challenge-meta">
+                <span class="difficulty-badge difficulty-{{ challenge.difficulty|lower }}">
+                    {{ challenge.difficulty }}
+                </span>
+                <span class="time-limit">⏱️ {{ challenge.time_limit_seconds }} seconds</span>
+            </div>
+        </div>
+
+        {% if attempt and attempt.completed %}
+        <div class="challenge-completed">
+            <div class="completion-badge">✓ Completed</div>
+            <div class="challenge-score">
+                <h3>Your Score</h3>
+                <div class="score-display">{{ attempt.score|floatformat:0 }}/100</div>
+            </div>
+            <p class="congrats-message">Great job! Come back tomorrow for a new challenge!</p>
+        </div>
+        {% else %}
+        <div class="challenge-actions">
+            <button id="startChallengeBtn" class="btn btn-primary btn-large">
+                Take Today's Challenge
+            </button>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="challenge-practice" id="practiceSection" style="display: none;">
+        <div class="practice-header">
+            <div class="topic-reminder">
+                <strong>Topic:</strong> {{ challenge.topic }}
+            </div>
+            <div class="time-countdown">
+                <div class="countdown" id="countdown">{{ challenge.time_limit_seconds }}</div>
+                <span>seconds remaining</span>
+            </div>
+        </div>
+
+        <div class="video-section">
+            <video id="userVideo" autoplay muted></video>
+            <div class="video-controls">
+                <button id="toggleCamera" class="btn btn-outline">📹 Camera</button>
+                <button id="toggleMic" class="btn btn-outline">🎤 Microphone</button>
+            </div>
+        </div>
+
+        <div class="practice-feedback">
+            <div class="live-metrics">
+                <div class="metric">
+                    <span class="metric-label">Words:</span>
+                    <span class="metric-value" id="wordCount">0</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">WPM:</span>
+                    <span class="metric-value" id="wpm">0</span>
+                </div>
+                <div class="metric">
+                    <span class="metric-label">Fillers:</span>
+                    <span class="metric-value" id="fillers">0</span>
+                </div>
+            </div>
+
+            <div class="transcript-section">
+                <h3>Your Speech:</h3>
+                <div id="transcript" class="transcript-content"></div>
+            </div>
+        </div>
+
+        <button id="endChallengeBtn" class="btn btn-danger">Submit Challenge</button>
+    </div>
+
+    <div id="resultsModal" class="modal">
+        <div class="modal-content">
+            <h2>Challenge Complete! 🎉</h2>
+            <div id="resultsContent"></div>
+            <div class="modal-actions">
+                <a href="{% url 'dashboard' %}" class="btn btn-primary">Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+
+    {% else %}
+    <div class="no-challenge">
+        <p>No challenge available for today. Please check back later!</p>
+    </div>
+    {% endif %}
+
+    <div class="challenge-info">
+        <h3>About Daily Challenges</h3>
+        <ul>
+            <li>A new challenge is posted every day</li>
+            <li>Complete challenges to maintain your streak</li>
+            <li>Earn bonus XP for daily completions</li>
+            <li>Challenge topics vary in difficulty</li>
+        </ul>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/practice.js"></script>
+<script src="/static/js/daily-challenge.js"></script>
+{% endblock %}

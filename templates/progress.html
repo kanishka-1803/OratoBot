@@ -1,0 +1,156 @@
+{% extends 'base.html' %}
+
+{% block title %}Progress Analytics - OratoBot{% endblock %}
+
+{% block content %}
+<div class="analytics-container">
+    <div class="analytics-header">
+        <h1>📊 Your Progress Analytics</h1>
+        <p>Track your improvement over time</p>
+    </div>
+
+    <div class="analytics-grid">
+        <div class="chart-section">
+            <h2>Speaking Score Over Time</h2>
+            <div class="chart-container">
+                <canvas id="scoreChart"></canvas>
+            </div>
+        </div>
+
+        <div class="chart-section">
+            <h2>Practice Mode Distribution</h2>
+            <div class="chart-container">
+                <canvas id="modeChart"></canvas>
+            </div>
+        </div>
+
+        <div class="stats-section">
+            <h2>Overall Statistics</h2>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-icon">🎯</div>
+                    <h3>{{ sessions.count }}</h3>
+                    <p>Total Sessions</p>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon">⏱️</div>
+                    <h3>{{ total_time|default:"0" }}</h3>
+                    <p>Total Minutes</p>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon">📈</div>
+                    <h3>{{ avg_score|default:"0" }}</h3>
+                    <p>Average Score</p>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon">🔥</div>
+                    <h3>{{ user.profile.streak_days }}</h3>
+                    <p>Day Streak</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="sessions-table-section">
+            <h2>Session History</h2>
+            {% if sessions %}
+            <div class="table-responsive">
+                <table class="analytics-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Mode</th>
+                            <th>Score</th>
+                            <th>Duration</th>
+                            <th>WPM</th>
+                            <th>Filler Words</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for session in sessions %}
+                        <tr>
+                            <td>{{ session.created_at|date:"M d, Y" }}</td>
+                            <td>{{ session.get_mode_display }}</td>
+                            <td>
+                                <span class="score-badge score-{{ session.overall_score|floatformat:0 }}">
+                                    {{ session.overall_score|floatformat:1 }}
+                                </span>
+                            </td>
+                            <td>{{ session.duration_seconds }}s</td>
+                            <td>{{ session.words_per_minute|floatformat:0 }}</td>
+                            <td>{{ session.filler_word_count }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="empty-state">
+                <p>No practice sessions yet. Start practicing to see your analytics!</p>
+                <a href="{% url 'dashboard' %}" class="btn btn-primary">Start Practicing</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@3.9.1/dist/chart.min.js"></script>
+
+<script>
+const dates = { dates, safe };
+const scores = { scores, safe };
+const modeCounts = { mode_counts,safe };
+
+// Score Over Time Chart
+if (dates.length > 0) {
+    const scoreCtx = document.getElementById('scoreChart').getContext('2d');
+    new Chart(scoreCtx, {
+        type: 'line',
+        data: {
+            labels: dates,
+            datasets: [{
+                label: 'Overall Score',
+                data: scores,
+                borderColor: '#4CAF50',
+                backgroundColor: 'rgba(76, 175, 80, 0.1)',
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100
+                }
+            }
+        }
+    });
+
+    // Mode Distribution Chart
+    const modeCtx = document.getElementById('modeChart').getContext('2d');
+    new Chart(modeCtx, {
+        type: 'doughnut',
+        data: {
+            labels: Object.keys(modeCounts),
+            datasets: [{
+                data: Object.values(modeCounts),
+                backgroundColor: [
+                    '#4CAF50',
+                    '#2196F3',
+                    '#FF9800',
+                    '#9C27B0',
+                    '#F44336'
+                ]
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false
+        }
+    });
+}
+</script>
+{% endblock %}

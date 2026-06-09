@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+
+{% block title %}Speech Builder - OratoBot{% endblock %}
+
+{% block content %}
+<div class="practice-container">
+    <div class="practice-header">
+        <h1>📝 Speech Builder</h1>
+        <p>Build and practice a structured speech with AI guidance</p>
+    </div>
+
+    <div class="builder-content">
+        <div class="speech-structure">
+            <div class="structure-section" data-section="opening">
+                <div class="section-header">
+                    <h3>1. Opening / Introduction</h3>
+                    <span class="section-status">Not Started</span>
+                </div>
+                <div class="section-content">
+                    <p class="section-guide">Start with a hook, introduce yourself, and preview your main points</p>
+                    <textarea class="speech-textarea" placeholder="Write your opening here..."></textarea>
+                    <button class="practice-section-btn btn btn-outline">Practice This Section</button>
+                </div>
+            </div>
+
+            <div class="structure-section" data-section="body">
+                <div class="section-header">
+                    <h3>2. Body / Main Points</h3>
+                    <span class="section-status">Not Started</span>
+                </div>
+                <div class="section-content">
+                    <p class="section-guide">Present your main arguments with supporting evidence and examples</p>
+                    <div class="main-points">
+                        <div class="point-input">
+                            <label>Point 1:</label>
+                            <textarea class="speech-textarea" placeholder="Your first main point..."></textarea>
+                        </div>
+                        <div class="point-input">
+                            <label>Point 2:</label>
+                            <textarea class="speech-textarea" placeholder="Your second main point..."></textarea>
+                        </div>
+                        <div class="point-input">
+                            <label>Point 3:</label>
+                            <textarea class="speech-textarea" placeholder="Your third main point..."></textarea>
+                        </div>
+                    </div>
+                    <button class="practice-section-btn btn btn-outline">Practice This Section</button>
+                </div>
+            </div>
+
+            <div class="structure-section" data-section="conclusion">
+                <div class="section-header">
+                    <h3>3. Conclusion</h3>
+                    <span class="section-status">Not Started</span>
+                </div>
+                <div class="section-content">
+                    <p class="section-guide">Summarize key points, restate your message, and end with a strong closing</p>
+                    <textarea class="speech-textarea" placeholder="Write your conclusion here..."></textarea>
+                    <button class="practice-section-btn btn btn-outline">Practice This Section</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="practice-panel">
+            <div class="panel-header">
+                <h3>Practice Session</h3>
+            </div>
+
+            <div class="practice-controls">
+                <select id="practiceMode" class="form-control">
+                    <option value="section">Practice by Section</option>
+                    <option value="full">Practice Full Speech</option>
+                </select>
+                <button id="startPracticeBtn" class="btn btn-primary">Start Practicing</button>
+            </div>
+
+            <div class="video-container" id="videoContainer" style="display: none;">
+                <video id="userVideo" autoplay muted></video>
+            </div>
+
+            <div class="practice-feedback" id="practiceFeedback">
+                <div class="timer" id="timer">00:00</div>
+                <div class="current-section" id="currentSection"></div>
+                <div class="live-tips" id="liveTips">
+                    <h4>Tips:</h4>
+                    <ul id="tipsList"></ul>
+                </div>
+                <div class="transcript-box">
+                    <h4>Your Speech:</h4>
+                    <div id="transcript" class="transcript-content"></div>
+                </div>
+            </div>
+
+            <div class="practice-actions" style="display: none;" id="practiceActions">
+                <button id="pauseBtn" class="btn btn-outline">Pause</button>
+                <button id="nextSectionBtn" class="btn btn-primary">Next Section</button>
+                <button id="stopBtn" class="btn btn-danger">Stop & Review</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="resultsModal" class="modal">
+        <div class="modal-content">
+            <h2>Speech Analysis</h2>
+            <div id="resultsContent"></div>
+            <div class="modal-actions">
+                <button id="continueBtn" class="btn btn-primary">Continue Practicing</button>
+                <a href="{% url 'dashboard' %}" class="btn btn-outline">Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/practice.js"></script>
+<script src="/static/js/speech-builder.js"></script>
+{% endblock %}

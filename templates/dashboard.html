@@ -1,0 +1,138 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - OratoBot{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <div class="dashboard-header">
+        <div class="welcome-section">
+            <h1>Welcome back, {{ user.username }}! 👋</h1>
+            <p>Ready to practice your speaking skills today?</p>
+        </div>
+        <div class="stats-cards">
+            <div class="stat-card">
+                <div class="stat-icon">⭐</div>
+                <div class="stat-info">
+                    <h3>{{ profile.experience_points }}</h3>
+                    <p>Total XP</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🎯</div>
+                <div class="stat-info">
+                    <h3>{{ profile.level }}</h3>
+                    <p>Current Level</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">🔥</div>
+                <div class="stat-info">
+                    <h3>{{ profile.streak_days }}</h3>
+                    <p>Day Streak</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-info">
+                    <h3>{{ profile.total_sessions }}</h3>
+                    <p>Sessions</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+        <div class="dashboard-section practice-modes">
+            <h2>Practice Modes</h2>
+            <div class="mode-cards">
+                <a href="{% url 'mirror_mode' %}" class="mode-card">
+                    <div class="mode-icon">🪞</div>
+                    <h3>Mirror Mode</h3>
+                    <p>Free speaking practice</p>
+                </a>
+                <a href="{% url 'topic_challenge' %}" class="mode-card">
+                    <div class="mode-icon">🎯</div>
+                    <h3>Topic Challenge</h3>
+                    <p>Random topic practice</p>
+                </a>
+                <a href="{% url 'interview_mode' %}" class="mode-card">
+                    <div class="mode-icon">💼</div>
+                    <h3>Interview Mode</h3>
+                    <p>HR question practice</p>
+                </a>
+                <a href="{% url 'speech_builder' %}" class="mode-card">
+                    <div class="mode-icon">📝</div>
+                    <h3>Speech Builder</h3>
+                    <p>Structure your speech</p>
+                </a>
+                <a href="{% url 'fear_simulation' %}" class="mode-card">
+                    <div class="mode-icon">⚡</div>
+                    <h3>Fear Simulation</h3>
+                    <p>Overcome stage fright</p>
+                </a>
+                <a href="{% url 'group_discussion_lobby' %}" class="mode-card">
+                    <div class="mode-icon">👥</div>
+                    <h3>Group Discussion</h3>
+                    <p>Practice with others</p>
+                </a>
+            </div>
+        </div>
+
+        <div class="dashboard-sidebar">
+            {% if daily_challenge %}
+            <div class="daily-challenge-card">
+                <h3>🎯 Daily Challenge</h3>
+                <p class="challenge-topic">{{ daily_challenge.topic }}</p>
+                <div class="challenge-details">
+                    <span class="badge">{{ daily_challenge.difficulty }}</span>
+                    <span class="time-limit">⏱️ {{ daily_challenge.time_limit_seconds }}s</span>
+                </div>
+                {% if challenge_completed %}
+                <div class="completed-badge">✓ Completed Today</div>
+                {% else %}
+                <a href="{% url 'daily_challenge' %}" class="btn btn-primary btn-small">Take Challenge</a>
+                {% endif %}
+            </div>
+            {% endif %}
+
+            <div class="achievements-section">
+                <h3>🏆 Recent Achievements</h3>
+                {% if achievements %}
+                <div class="achievement-list">
+                    {% for achievement in achievements|slice:":5" %}
+                    <div class="achievement-item">
+                        <span class="achievement-badge">🏅</span>
+                        <div class="achievement-info">
+                            <p class="achievement-name">{{ achievement.get_badge_type_display }}</p>
+                            <p class="achievement-date">{{ achievement.earned_date|date:"M d, Y" }}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="empty-state">No achievements yet. Start practicing to earn badges!</p>
+                {% endif %}
+                <a href="{% url 'profile' %}" class="view-all-link">View All →</a>
+            </div>
+
+            <div class="recent-sessions-section">
+                <h3>📈 Recent Sessions</h3>
+                {% if recent_sessions %}
+                <div class="session-list">
+                    {% for session in recent_sessions %}
+                    <div class="session-item">
+                        <div class="session-mode">{{ session.get_mode_display }}</div>
+                        <div class="session-score">{{ session.overall_score|floatformat:0 }}/100</div>
+                        <div class="session-date">{{ session.created_at|date:"M d" }}</div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="empty-state">No practice sessions yet. Start your first session!</p>
+                {% endif %}
+                <a href="{% url 'progress' %}" class="view-all-link">View Analytics →</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
